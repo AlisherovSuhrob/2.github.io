@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер Капчи - Марафон</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-card">
+        <!-- Переключатель режимов -->
+        <div class="mode-select">
+            <button id="mode-classic" class="mode-btn active">Классика</button>
+            <button id="mode-marathon" class="mode-btn">Марафон</button>
+        </div>
+
+        <div id="captcha-display" class="captcha waiting">Нажми 'N'</div>
+        
+        <input type="text" id="user-input" placeholder="..." autocomplete="off">
+        
+        <div class="stats">
+            <!-- Статистика классики -->
+            <div id="classic-stats">
+                <p>Последний результат: <span id="timer">0.00</span> сек.</p>
+                <p>Рекорд: <span id="best-score">--</span> сек.</p>
+            </div>
+
+            <!-- Статистика марафона -->
+            <div id="marathon-stats" style="display: none;">
+                <p>ВРЕМЯ: <span id="time-left">30.0</span></p>
+                <p>ОЧКИ: <span id="score">0</span> | РЕКОРД: <span id="best-marathon">0</span></p>
+            </div>
+            
+            <div class="mode-switch">
+                <span>Режим /zero:</span>
+                <label class="switch">
+                    <input type="checkbox" id="zero-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div id="last-attempt" class="history-box"></div>
+        
+        <button id="start-btn">Сбросить всё</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
